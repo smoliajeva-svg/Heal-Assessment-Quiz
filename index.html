@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body System Assessment | OxyZen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8eff0 0%, #f5f8f9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a6b70 0%, #5a7b80 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+            color: #a8c5a0;
+        }
+
+        .intro-screen, .quiz-screen, .results-screen {
+            padding: 40px 30px;
+        }
+
+        .intro-screen h1 {
+            color: #2d4a4f;
+            font-size: 32px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .intro-screen p {
+            color: #5a7b80;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .intro-instructions {
+            background: #f0f7f8;
+            border-left: 4px solid #a8c5a0;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .intro-instructions p {
+            font-size: 16px;
+            color: #4a6b70;
+        }
+
+        .btn {
+            background: #FF6B35;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn:hover {
+            background: #ff8552;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .progress-container {
+            background: #e8eff0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #a8c5a0 0%, #FF6B35 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #5a7b80;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: #f9fbfc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 2px solid #e8eff0;
+        }
+
+        .system-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-digestive { background: #ffeaa7; color: #d63031; }
+        .badge-cardiovascular { background: #fab1a0; color: #e17055; }
+        .badge-metabolic { background: #a29bfe; color: #6c5ce7; }
+        .badge-immune { background: #81ecec; color: #00b894; }
+        .badge-nervous { background: #dfe6e9; color: #2d3436; }
+
+        .question-text {
+            color: #2d4a4f;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8eff0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: #4a6b70;
+        }
+
+        .option:hover {
+            border-color: #FF6B35;
+            background: #fff5f2;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #FF6B35;
+            background: #fff5f2;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            accent-color: #FF6B35;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: #e8eff0;
+            color: #4a6b70;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: #d5e3e5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .results-header h1 {
+            color: #2d4a4f;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .results-header p {
+            color: #5a7b80;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .priority-system {
+            background: linear-gradient(135deg, #FF6B35 0%, #ff8552 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .priority-system h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .priority-system .score {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .systems-chart {
+            background: #f9fbfc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .systems-chart h3 {
+            color: #2d4a4f;
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .system-row {
+            margin-bottom: 20px;
+        }
+
+        .system-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a6b70;
+        }
+
+        .system-bar {
+            background: #e8eff0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .system-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .fill-digestive { background: linear-gradient(90deg, #ffeaa7 0%, #fdcb6e 100%); color: #d63031; }
+        .fill-cardiovascular { background: linear-gradient(90deg, #fab1a0 0%, #ff7675 100%); color: white; }
+        .fill-metabolic { background: linear-gradient(90deg, #a29bfe 0%, #6c5ce7 100%); color: white; }
+        .fill-immune { background: linear-gradient(90deg, #81ecec 0%, #00b894 100%); color: white; }
+        .fill-nervous { background: linear-gradient(90deg, #dfe6e9 0%, #b2bec3 100%); color: #2d3436; }
+
+        .interconnection-box {
+            background: #f0f7f8;
+            border-left: 4px solid #a8c5a0;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .interconnection-box h3 {
+            color: #2d4a4f;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .interconnection-box p {
+            color: #4a6b70;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .email-capture {
+            background: white;
+            border: 2px solid #e8eff0;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .email-capture h3 {
+            color: #2d4a4f;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .email-capture p {
+            color: #5a7b80;
+            margin-bottom: 20px;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: 2px solid #e8eff0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #4a6b70 0%, #5a7b80 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .cta-box h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .intro-screen, .quiz-screen, .results-screen {
+                padding: 30px 20px;
+            }
+
+            .intro-screen h1 {
+                font-size: 26px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">OxyZen</div>
+            <div class="tagline">Personalised Health & Longevity</div>
+        </div>
+
+        <!-- Intro Screen -->
+        <div class="intro-screen" id="introScreen">
+            <h1>Which Body System Needs Your Support Most?</h1>
+            <p>Discover your priority area and receive your personalised action plan in just 5 minutes.</p>
+            
+            <div class="intro-instructions">
+                <p><strong>How it works:</strong> Answer 30 quick questions about symptoms you've experienced over the past 3 months. Be honest—there are no right or wrong answers. This assessment helps you understand YOUR body's unique needs.</p>
+            </div>
+
+            <p>We'll assess five key body systems:</p>
+            <ul style="color: #4a6b70; font-size: 16px; line-height: 2; margin: 20px 0 30px 25px;">
+                <li><strong>Digestive System</strong> - Gut health, bloating, bowel function</li>
+                <li><strong>Cardiovascular System</strong> - Heart health, circulation, blood pressure</li>
+                <li><strong>Metabolic System</strong> - Energy, blood sugar, weight management</li>
+                <li><strong>Immune System</strong> - Resistance to illness, inflammation, recovery</li>
+                <li><strong>Nervous System</strong> - Stress, sleep, mood, focus</li>
+            </ul>
+
+            <button class="btn" onclick="startQuiz()">Start Your Assessment</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen hidden" id="quizScreen">
+            <div class="progress-text" id="progressText">Question 1 of 30</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div id="questionContainer"></div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary hidden" id="prevBtn" onclick="previousQuestion()">Previous</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen hidden" id="resultsScreen">
+            <div class="results-header">
+                <h1>Your Body System Assessment Results</h1>
+                <p>Here's what your body is telling you</p>
+            </div>
+
+            <div class="priority-system" id="prioritySystem">
+                <!-- Dynamic content -->
+            </div>
+
+            <div class="systems-chart">
+                <h3>Your Complete Body Systems Overview</h3>
+                <div id="chartContainer"></div>
+            </div>
+
+            <div class="interconnection-box">
+                <h3>🔗 How Your Body Systems Work Together</h3>
+                <p>Your body is an interconnected whole. Your digestive system influences your immune response and nervous system function. Metabolic health affects cardiovascular function and energy levels. The nervous system regulates digestion, immunity, and hormonal balance.</p>
+                <p><strong>The good news:</strong> By supporting your priority system, you'll create positive ripple effects throughout your entire body. Each improvement strengthens the whole.</p>
+            </div>
+
+            <div class="email-capture">
+                <h3>📧 Get Your Personalised Action Plan</h3>
+                <p>Enter your email to receive your detailed results and customised support plan for your <span id="emailSystemName"></span>.</p>
+                <form class="email-form" onsubmit="submitEmail(event)">
+                    <input type="email" class="email-input" placeholder="Your email address" required id="emailInput">
+                    <button type="submit" class="btn">Send My Action Plan</button>
+                </form>
+            </div>
+
+            <div class="cta-box">
+                <h3>Ready for Your Next Step?</h3>
+                <p>Your personalised action plan includes simple lifestyle changes, nutrition guidance, and safe supplement recommendations to support your priority system.</p>
+                <button class="btn" onclick="getActionPlan()">Get My Action Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            // DIGESTIVE SYSTEM (6 questions)
+            {
+                id: 1,
+                system: 'digestive',
+                systemLabel: 'Digestive System',
+                question: 'Do you experience bloating or gas after meals?',
+                options: [
+                    { text: 'Never', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Frequently', value: 2 },
+                    { text: 'Daily', value: 3 }
+                ]
+            },
+            {
+                id: 2,
+                system: 'digestive',
+                systemLabel: 'Digestive System',
+                question: 'How would you describe your bowel movements?',
+                options: [
+                    { text: 'Regular and comfortable', value: 0 },
+                    { text: 'Occasionally irregular', value: 1 },
+                    { text: 'Often constipated or loose', value: 2 },
+                    { text: 'Chronic issues (constipation, diarrhoea, or alternating)', value: 3 }
+                ]
+            },
+            {
+                id: 3,
+                system: 'digestive',
+                systemLabel: 'Digestive System',
+                question: 'Do you feel tired or foggy-headed after eating?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Sometimes', value: 1 },
+                    { text: 'Often', value: 2 },
+                    { text: 'Almost always', value: 3 }
+                ]
+            },
+            {
+                id: 4,
+                system: 'digestive',
+                systemLabel: 'Digestive System',
+                question: 'Do you experience heartburn, acid reflux, or indigestion?',
+                options: [
+                    { text: 'Never', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Weekly', value: 2 },
+                    { text: 'Several times per week', value: 3 }
+                ]
+            },
+            {
+                id: 5,
+                system: 'digestive',
+                systemLabel: 'Digestive System',
+                question: 'Have you noticed food sensitivities or intolerances?',
+                options: [
+                    { text: 'No issues', value: 0 },
+                    { text: 'Suspect 1-2 foods', value: 1 },
+                    { text: 'Multiple foods bother me', value: 2 },
+                    { text: 'Severe reactions or many restrictions', value: 3 }
+                ]
+            },
+            {
+                id: 6,
+                system: 'digestive',
+                systemLabel: 'Digestive System',
+                question: 'Do you experience stomach pain, cramping, or discomfort?',
+                options: [
+                    { text: 'Rarely or never', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Weekly', value: 2 },
+                    { text: 'Frequently', value: 3 }
+                ]
+            },
+
+            // CARDIOVASCULAR SYSTEM (6 questions)
+            {
+                id: 7,
+                system: 'cardiovascular',
+                systemLabel: 'Cardiovascular System',
+                question: 'Do you experience heart palpitations or irregular heartbeat?',
+                options: [
+                    { text: 'Never', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Weekly', value: 2 },
+                    { text: 'Frequently', value: 3 }
+                ]
+            },
+            {
+                id: 8,
+                system: 'cardiovascular',
+                systemLabel: 'Cardiovascular System',
+                question: 'Do you feel breathless with mild exertion (climbing stairs, walking)?',
+                options: [
+                    { text: 'Not at all', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Often', value: 2 },
+                    { text: 'With minimal activity', value: 3 }
+                ]
+            },
+            {
+                id: 9,
+                system: 'cardiovascular',
+                systemLabel: 'Cardiovascular System',
+                question: 'Do you experience chest tightness or discomfort?',
+                options: [
+                    { text: 'Never', value: 0 },
+                    { text: 'Rarely', value: 1 },
+                    { text: 'Sometimes', value: 2 },
+                    { text: 'Often', value: 3 }
+                ]
+            },
+            {
+                id: 10,
+                system: 'cardiovascular',
+                systemLabel: 'Cardiovascular System',
+                question: 'Do your hands or feet feel cold, even in warm environments?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Sometimes', value: 1 },
+                    { text: 'Often', value: 2 },
+                    { text: 'Almost always', value: 3 }
+                ]
+            },
+            {
+                id: 11,
+                system: 'cardiovascular',
+                systemLabel: 'Cardiovascular System',
+                question: 'Do you experience dizziness or light-headedness when standing?',
+                options: [
+                    { text: 'Never', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Frequently', value: 2 },
+                    { text: 'Very often', value: 3 }
+                ]
+            },
+            {
+                id: 12,
+                system: 'cardiovascular',
+                systemLabel: 'Cardiovascular System',
+                question: 'Is your blood pressure higher than 120/80, or have you been told it\'s borderline?',
+                options: [
+                    { text: 'No, normal readings', value: 0 },
+                    { text: 'Borderline/pre-hypertension', value: 1 },
+                    { text: 'Yes, mildly elevated', value: 2 },
+                    { text: 'Yes, significantly elevated or on medication', value: 3 }
+                ]
+            },
+
+            // METABOLIC SYSTEM (6 questions)
+            {
+                id: 13,
+                system: 'metabolic',
+                systemLabel: 'Metabolic System',
+                question: 'Do you experience energy crashes during the day?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Once daily', value: 1 },
+                    { text: 'Multiple times daily', value: 2 },
+                    { text: 'Constant fatigue', value: 3 }
+                ]
+            },
+            {
+                id: 14,
+                system: 'metabolic',
+                systemLabel: 'Metabolic System',
+                question: 'Do you crave sugar or carbohydrates?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Sometimes', value: 1 },
+                    { text: 'Daily', value: 2 },
+                    { text: 'Intense, frequent cravings', value: 3 }
+                ]
+            },
+            {
+                id: 15,
+                system: 'metabolic',
+                systemLabel: 'Metabolic System',
+                question: 'Have you gained weight that\'s difficult to lose, especially around your middle?',
+                options: [
+                    { text: 'No issues', value: 0 },
+                    { text: 'Slight weight gain (1-2kg)', value: 1 },
+                    { text: 'Moderate weight gain (3-5kg)', value: 2 },
+                    { text: 'Significant weight gain (5kg+) or cannot lose despite efforts', value: 3 }
+                ]
+            },
+            {
+                id: 16,
+                system: 'metabolic',
+                systemLabel: 'Metabolic System',
+                question: 'Do you feel thirsty frequently or need to urinate often?',
+                options: [
+                    { text: 'Normal', value: 0 },
+                    { text: 'Occasionally increased', value: 1 },
+                    { text: 'Frequently', value: 2 },
+                    { text: 'Constantly', value: 3 }
+                ]
+            },
+            {
+                id: 17,
+                system: 'metabolic',
+                systemLabel: 'Metabolic System',
+                question: 'Do you feel shaky, irritable, or anxious if you haven\'t eaten?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Sometimes', value: 1 },
+                    { text: 'Often', value: 2 },
+                    { text: 'Always need to eat regularly', value: 3 }
+                ]
+            },
+            {
+                id: 18,
+                system: 'metabolic',
+                systemLabel: 'Metabolic System',
+                question: 'Has anyone in your immediate family had type 2 diabetes or metabolic syndrome?',
+                options: [
+                    { text: 'No', value: 0 },
+                    { text: 'Extended family', value: 1 },
+                    { text: 'One immediate family member', value: 2 },
+                    { text: 'Multiple immediate family members', value: 3 }
+                ]
+            },
+
+            // IMMUNE SYSTEM (6 questions)
+            {
+                id: 19,
+                system: 'immune',
+                systemLabel: 'Immune System',
+                question: 'How often do you catch colds, flu, or infections?',
+                options: [
+                    { text: 'Rarely (once a year or less)', value: 0 },
+                    { text: '2-3 times per year', value: 1 },
+                    { text: '4-6 times per year', value: 2 },
+                    { text: 'Very frequently (6+ times) or infections last weeks', value: 3 }
+                ]
+            },
+            {
+                id: 20,
+                system: 'immune',
+                systemLabel: 'Immune System',
+                question: 'Do you have allergies or sensitivities (environmental, seasonal, food)?',
+                options: [
+                    { text: 'None', value: 0 },
+                    { text: 'Mild seasonal allergies', value: 1 },
+                    { text: 'Multiple allergies', value: 2 },
+                    { text: 'Severe allergies or anaphylaxis risk', value: 3 }
+                ]
+            },
+            {
+                id: 21,
+                system: 'immune',
+                systemLabel: 'Immune System',
+                question: 'Do you experience inflammation, aching joints, or muscle pain?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Weekly', value: 2 },
+                    { text: 'Daily or chronic pain', value: 3 }
+                ]
+            },
+            {
+                id: 22,
+                system: 'immune',
+                systemLabel: 'Immune System',
+                question: 'How long does it take you to recover from illness or injury?',
+                options: [
+                    { text: 'Normal healing', value: 0 },
+                    { text: 'Slightly slower than average', value: 1 },
+                    { text: 'Noticeably slow recovery', value: 2 },
+                    { text: 'Very slow, wounds don\'t heal well', value: 3 }
+                ]
+            },
+            {
+                id: 23,
+                system: 'immune',
+                systemLabel: 'Immune System',
+                question: 'Do you have any autoimmune conditions or chronic inflammatory issues?',
+                options: [
+                    { text: 'No', value: 0 },
+                    { text: 'Suspected or borderline', value: 1 },
+                    { text: 'Diagnosed, well-managed', value: 2 },
+                    { text: 'Diagnosed, poorly controlled', value: 3 }
+                ]
+            },
+            {
+                id: 24,
+                system: 'immune',
+                systemLabel: 'Immune System',
+                question: 'Do you experience skin issues (eczema, psoriasis, rashes, acne)?',
+                options: [
+                    { text: 'Clear skin', value: 0 },
+                    { text: 'Occasional minor issues', value: 1 },
+                    { text: 'Regular flare-ups', value: 2 },
+                    { text: 'Chronic or severe skin conditions', value: 3 }
+                ]
+            },
+
+            // NERVOUS SYSTEM (6 questions)
+            {
+                id: 25,
+                system: 'nervous',
+                systemLabel: 'Nervous System',
+                question: 'How would you rate your stress levels?',
+                options: [
+                    { text: 'Low, manageable', value: 0 },
+                    { text: 'Moderate', value: 1 },
+                    { text: 'High', value: 2 },
+                    { text: 'Overwhelming, constant', value: 3 }
+                ]
+            },
+            {
+                id: 26,
+                system: 'nervous',
+                systemLabel: 'Nervous System',
+                question: 'How is your sleep quality?',
+                options: [
+                    { text: 'Sleep well, wake refreshed', value: 0 },
+                    { text: 'Occasional sleep issues', value: 1 },
+                    { text: 'Frequent difficulty falling or staying asleep', value: 2 },
+                    { text: 'Chronic insomnia or very poor sleep', value: 3 }
+                ]
+            },
+            {
+                id: 27,
+                system: 'nervous',
+                systemLabel: 'Nervous System',
+                question: 'Do you experience anxiety, racing thoughts, or panic?',
+                options: [
+                    { text: 'Rarely', value: 0 },
+                    { text: 'Occasionally', value: 1 },
+                    { text: 'Frequently', value: 2 },
+                    { text: 'Daily or severe anxiety attacks', value: 3 }
+                ]
+            },
+            {
+                id: 28,
+                system: 'nervous',
+                systemLabel: 'Nervous System',
+                question: 'Do you feel low mood, depression, or lack of motivation?',
+                options: [
+                    { text: 'Generally positive', value: 0 },
+                    { text: 'Sometimes feel low', value: 1 },
+                    { text: 'Often feel low or unmotivated', value: 2 },
+                    { text: 'Persistent depression or hopelessness', value: 3 }
+                ]
+            },
+            {
+                id: 29,
+                system: 'nervous',
+                systemLabel: 'Nervous System',
+                question: 'Do you have difficulty concentrating or brain fog?',
+                options: [
+                    { text: 'Sharp and focused', value: 0 },
+                    { text: 'Occasionally foggy', value: 1 },
+                    { text: 'Frequent concentration issues', value: 2 },
+                    { text: 'Constant brain fog or memory problems', value: 3 }
+                ]
+            },
+            {
+                id: 30,
+                system: 'nervous',
+                systemLabel: 'Nervous System',
+                question: 'Do you feel on edge, irritable, or easily overwhelmed?',
+                options: [
+                    { text: 'Calm and balanced', value: 0 },
+                    { text: 'Sometimes irritable', value: 1 },
+                    { text: 'Often on edge', value: 2 },
+                    { text: 'Constantly overwhelmed or overstimulated', value: 3 }
+                ]
+            }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let answers = {};
+        let scores = {
+            digestive: 0,
+            cardiovascular: 0,
+            metabolic: 0,
+            immune: 0,
+            nervous: 0
+        };
+
+        // System names
+        const systemNames = {
+            digestive: 'Digestive System',
+            cardiovascular: 'Cardiovascular System',
+            metabolic: 'Metabolic System',
+            immune: 'Immune System',
+            nervous: 'Nervous System'
+        };
+
+        function startQuiz() {
+            document.getElementById('introScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            const container = document.getElementById('questionContainer');
+            
+            const badgeClass = `badge-${question.system}`;
+            
+            container.innerHTML = `
+                <div class="question-card">
+                    <div class="system-badge ${badgeClass}">${question.systemLabel}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <label class="option ${answers[question.id] === option.value ? 'selected' : ''}">
+                                <input type="radio" name="q${question.id}" value="${option.value}" 
+                                    ${answers[question.id] === option.value ? 'checked' : ''}
+                                    onchange="selectAnswer(${question.id}, ${option.value})">
+                                ${option.text}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').classList.toggle('hidden', currentQuestion === 0);
+            document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? 'See My Results' : 'Next Question';
+        }
+
+        function selectAnswer(questionId, value) {
+            answers[questionId] = value;
+            
+            // Update visual selection
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.option').classList.add('selected');
+        }
+
+        function nextQuestion() {
+            const question = questions[currentQuestion];
+            
+            if (answers[question.id] === undefined) {
+                alert('Please select an answer before continuing.');
+                return;
+            }
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function calculateResults() {
+            // Calculate scores for each system
+            questions.forEach(q => {
+                if (answers[q.id] !== undefined) {
+                    scores[q.system] += answers[q.id];
+                }
+            });
+
+            // Find priority system (highest score)
+            let prioritySystem = 'digestive';
+            let highestScore = 0;
+            
+            for (let system in scores) {
+                if (scores[system] > highestScore) {
+                    highestScore = scores[system];
+                    prioritySystem = system;
+                }
+            }
+
+            // Sort systems by score
+            const sortedSystems = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+            displayResults(prioritySystem, sortedSystems);
+        }
+
+        function displayResults(prioritySystem, sortedSystems) {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            const priorityScore = scores[prioritySystem];
+            const priorityName = systemNames[prioritySystem];
+
+            // Display priority system
+            document.getElementById('prioritySystem').innerHTML = `
+                <h2>Your Priority System</h2>
+                <div style="font-size: 32px; font-weight: 700; margin: 10px 0;">${priorityName}</div>
+                <div class="score">${priorityScore}/18</div>
+                <p style="font-size: 16px; opacity: 0.95;">This system needs your attention and support most right now</p>
+            `;
+
+            // Display chart
+            const chartContainer = document.getElementById('chartContainer');
+            chartContainer.innerHTML = sortedSystems.map(([system, score]) => {
+                const percentage = (score / 18) * 100;
+                const fillClass = `fill-${system}`;
+                const statusText = score <= 6 ? 'Functioning well' : score <= 11 ? 'Moderate stress' : 'Significant stress';
+                
+                return `
+                    <div class="system-row">
+                        <div class="system-label">
+                            <span>${systemNames[system]}</span>
+                            <span>${score}/18 - ${statusText}</span>
+                        </div>
+                        <div class="system-bar">
+                            <div class="system-fill ${fillClass}" style="width: ${percentage}%">
+                                ${score > 0 ? score : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Set system name for email capture
+            document.getElementById('emailSystemName').textContent = priorityName;
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function submitEmail(event) {
+            event.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            
+            // Here you would normally send this to your email marketing platform
+            // For now, we'll just show a confirmation
+            alert(`Thank you! Your personalised action plan will be sent to ${email}`);
+            
+            // In production, integrate with ConvertKit, Mailchimp, etc.
+            // Example: 
+            // fetch('your-api-endpoint', {
+            //     method: 'POST',
+            //     body: JSON.stringify({ email, scores })
+            // });
+        }
+
+        function getActionPlan() {
+            // This would link to your Facebook Messenger automation or landing page
+            alert('This will connect to your ManyChat automation or action plan page');
+            // In production: window.location.href = 'your-action-plan-url';
+        }
+    </script>
+</body>
+</html>
